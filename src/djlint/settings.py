@@ -463,13 +463,11 @@ class Config:
             try:
                 indent = int(djlint_settings.get("indent", default_indent))
             except ValueError:
-                echo(
-                    Fore.RED
-                    + f"Error: Invalid pyproject.toml indent value {djlint_settings['indent']}"
-                )
-                indent = default_indent
-        self.indent_size = indent
-        self.indent: str = indent * " "
+                self.indent_size = 1
+                self.indent = djlint_settings.get("indent", default_indent)
+            else:
+                self.indent_size = indent
+                self.indent: str = indent * " "
 
         try:
             self.max_blank_lines = int(
